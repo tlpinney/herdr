@@ -394,7 +394,7 @@ impl ClientShellState {
                         hit.scroll,
                         &self.config.palette,
                         crate::terminal_theme::TerminalTheme {
-                            background: self.host_background,
+                            background: self.host_theme.background,
                             ..Default::default()
                         },
                     );
@@ -564,9 +564,9 @@ impl ClientShellState {
             let width = popup.width.map(client_popup_size);
             let height = popup.height.map(client_popup_size);
             let surface = layout.pane_surface;
-            let anchored = self.popup_anchor.filter(|[x, y, w, h]| {
-                x + w <= surface.width && y + h <= surface.height
-            });
+            let anchored = self
+                .popup_anchor
+                .filter(|[x, y, w, h]| x + w <= surface.width && y + h <= surface.height);
             let geometry = match anchored {
                 Some([x, y, w, h]) => Some(crate::popup_size::popup_geometry_for_outer(
                     ratatui::layout::Rect::new(surface.x + x, surface.y + y, w, h),
@@ -767,7 +767,7 @@ fn render_client_copy_search_highlights(
     let bottom = top.saturating_add(u32::from(hit.inner_rect.height.saturating_sub(1)));
     let style = if current_only {
         Style::default()
-            .fg(panel_contrast_fg(palette))
+            .fg(palette.accent_foreground())
             .bg(palette.accent)
             .add_modifier(Modifier::BOLD)
     } else {

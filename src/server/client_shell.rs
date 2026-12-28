@@ -324,14 +324,14 @@ fn popup_geometry(
     area: Rect,
 ) -> Option<crate::popup_size::PopupResolvedGeometry> {
     match popup.anchor_outer {
-        Some(outer) if outer.right() <= area.width && outer.bottom() <= area.height => Some(
-            crate::popup_size::popup_geometry_for_outer(Rect::new(
+        Some(outer) if outer.right() <= area.width && outer.bottom() <= area.height => {
+            Some(crate::popup_size::popup_geometry_for_outer(Rect::new(
                 area.x + outer.x,
                 area.y + outer.y,
                 outer.width,
                 outer.height,
-            )),
-        ),
+            )))
+        }
         _ => crate::popup_size::resolve_popup_geometry(popup.width, popup.height, area),
     }
 }
@@ -364,11 +364,7 @@ pub(super) fn scrollback_region(
         left: area.x,
         right: area.x + area.width - 1,
     };
-    Some((
-        rect,
-        u32::try_from(pos).ok()?,
-        u32::try_from(max).ok()?,
-    ))
+    Some((rect, u32::try_from(pos).ok()?, u32::try_from(max).ok()?))
 }
 
 /// Smooth scroll regions declared by visible panes, translated into
@@ -452,7 +448,11 @@ pub(super) fn terminal_smooth_regions(
             max,
             shift: None,
         };
-        return vec![(String::new(), crate::smooth_scroll::SCROLLBACK_REGION_ID, host)];
+        return vec![(
+            String::new(),
+            crate::smooth_scroll::SCROLLBACK_REGION_ID,
+            host,
+        )];
     }
     // Revision 0 means the program never declared a region.
     if runtime.smooth_regions_revision() == 0 {

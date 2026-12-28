@@ -3657,6 +3657,10 @@
         },
         "PluginPaneOpenParams": {
           "properties": {
+            "at_cursor": {
+              "description": "Popup placement only: open at the focused pane's cursor instead of\ncentered.",
+              "type": "boolean"
+            },
             "cwd": {
               "type": [
                 "string",

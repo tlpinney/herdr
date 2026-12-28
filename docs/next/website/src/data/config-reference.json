@@ -947,6 +947,12 @@
           "description": "Lines to scroll per mouse wheel notch."
         },
         {
+          "key": "ui.pane_move_long_press_ms",
+          "type": "integer",
+          "default": "400",
+          "description": "Milliseconds to hold a pane still to pick it up and move it. 0 disables."
+        },
+        {
           "key": "ui.confirm_close",
           "type": "boolean",
           "default": "true",
